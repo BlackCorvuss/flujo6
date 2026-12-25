@@ -8,7 +8,7 @@ Aplicación de Windows: flujo de potencia de un sistema de 6 buses con un enlace
 ## Uso
 
 Abre `Flujo6.exe`. No necesita instalación ni permisos de administrador; se puede copiar a otro PC con Windows 10 u
-11 de 64 bits. La primera vez prepara Wireshark en segundo plano (unos 300 MB en `%LOCALAPPDATA%\Flujo6`).
+11 de 64 bits. Usa Microsoft WebView2, que Windows 11 ya trae; si falta, ofrece descargarlo. La primera vez prepara Wireshark en segundo plano (unos 300 MB en `%LOCALAPPDATA%\Flujo6`).
 
 | Pestaña | Para |
 |---|---|

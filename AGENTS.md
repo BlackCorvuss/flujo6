@@ -12,7 +12,8 @@ NGVL hacia un SEL RTAC y verificado con Wireshark. `Flujo6.exe` es el entregable
 ..\Flujo6.exe verificar --datos $env:TEMP\flujo6-prueba   # comprueba el ejecutable con tshark
 ```
 
-Usa `cargo-local.cmd`, no `cargo`: Rust y el enlazador son los de `codigo/.rust`.
+Usa `cargo-local.cmd`, no `cargo`: Rust y el enlazador son los de `codigo/.rust`. Si faltan `codigo/.rust` o
+`codigo/.wireshark` (clon nuevo), sigue «Preparar un clon nuevo» en `codigo/docs/desarrollo.md`.
 
 ## Al terminar un cambio
 
