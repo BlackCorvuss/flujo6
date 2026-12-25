@@ -1,0 +1,8 @@
+[package]
+name = "ngvl"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+modelo.workspace = true
+serde.workspace = true

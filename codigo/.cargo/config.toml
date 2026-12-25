@@ -1,0 +1,4 @@
+# ld.lld: el ld de GNU pierde importaciones al mezclar las bibliotecas del crate windows.
+[target.x86_64-pc-windows-gnu]
+linker = ".rust/rustup/toolchains/1.101.0-x86_64-pc-windows-gnu/lib/rustlib/x86_64-pc-windows-gnu/bin/rust-lld.exe"
+rustflags = ["-Clinker-flavor=ld.lld"]

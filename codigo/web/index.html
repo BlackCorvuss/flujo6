@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Flujo 6</title>
+<link rel="stylesheet" href="/app.css">
+<script type="module" src="/app.js" blocking="render"></script>
+</head>
+<body>
+<header class="cabecera">
+  <div class="pestanas principales" role="tablist" aria-label="Vistas" id="vistas">
+    <button type="button" role="tab" id="p-red" aria-controls="v-red" title="Ctrl+1">Red</button>
+    <button type="button" role="tab" id="p-paquetes" aria-controls="v-paquetes" title="Ctrl+2">Paquetes</button>
+    <button type="button" role="tab" id="p-verificacion" aria-controls="v-verificacion" title="Ctrl+3">Verificación</button>
+    <button type="button" role="tab" id="p-ajustes" aria-controls="v-ajustes" title="Ctrl+4">Ajustes</button>
+  </div>
+  <div class="archivo">
+    <span class="archivo-nombre" id="archivo"></span>
+    <button type="button" class="icono" id="b-abrir" aria-label="Abrir" title="Abrir (Ctrl+O)"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 16V4h5l2 2h7v3M2.5 16l3-7h13l-3 7z"/></svg></button>
+    <button type="button" class="icono" id="b-guardar" aria-label="Guardar" title="Guardar (Ctrl+S)"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 3.5h10l3 3v10h-13zM6.5 3.5v4h6v-4M6.5 16.5v-5h7v5"/></svg></button>
+    <button type="button" class="icono" id="b-menu" aria-label="Más" title="Más" aria-haspopup="menu" aria-expanded="false" aria-controls="menu"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path class="lleno" d="M8.5 3.5h3v3h-3zM8.5 8.5h3v3h-3zM8.5 13.5h3v3h-3z"/></svg></button>
+    <div class="menu" role="menu" id="menu" aria-label="Archivo" hidden>
+      <button type="button" role="menuitem" tabindex="-1" id="m-guardar-como" title="Ctrl+Mayús+S">Guardar como</button>
+      <button type="button" role="menuitem" tabindex="-1" id="m-restablecer">Restablecer</button>
+      <hr>
+      <button type="button" role="menuitem" tabindex="-1" id="m-resultados">Exportar resultados CSV</button>
+      <button type="button" role="menuitem" tabindex="-1" id="m-rtac" title=".cid y .gvl">Exportar para RTAC</button>
+      <button type="button" role="menuitem" tabindex="-1" id="m-captura" title=".pcap">Exportar captura</button>
+    </div>
+  </div>
+  <div class="publicacion">
+    <span class="estado-pub" id="estado-pub"><span class="punto" aria-hidden="true"></span><span id="estado-pub-texto" role="status"></span></span>
+    <button type="button" class="boton primario" id="b-publicar">Publicar</button>
+    <button type="button" class="boton contorno" id="b-detener" hidden>Detener</button>
+  </div>
+  <button type="button" class="icono" id="b-tema"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path class="lleno" d="M10 3.5a6.5 6.5 0 0 1 0 13z"/></svg></button>
+  <div class="progreso" id="progreso" role="progressbar" aria-label="Preparando Wireshark" aria-valuemin="0" aria-valuemax="100" hidden><div id="progreso-barra"></div></div>
+</header>
+
+<div class="franjas" id="franjas"></div>
+<div role="status" class="solo-lector" id="anuncio"></div>
+
+<main>
+  <section class="vista red" id="v-red" role="tabpanel" aria-labelledby="p-red">
+    <div class="lienzo">
+      <div class="marcas" id="marcas"></div>
+      <div class="unifilar-marco" id="unifilar"></div>
+    </div>
+    <div class="divisor" id="div-tablas" role="separator" tabindex="0" aria-orientation="horizontal" aria-label="Alto de las tablas"></div>
+    <div class="tablas" id="tablas">
+      <div class="cinta">
+        <div class="pestanas" role="tablist" aria-label="Tablas" id="tabs-tablas">
+          <button type="button" role="tab" id="p-t-buses" aria-controls="t-buses">Buses</button>
+          <button type="button" role="tab" id="p-t-lineas" aria-controls="t-lineas">Líneas</button>
+          <button type="button" role="tab" id="p-t-hvdc" aria-controls="t-hvdc">HVDC</button>
+          <button type="button" role="tab" id="p-t-convergencia" aria-controls="t-convergencia">Convergencia</button>
+        </div>
+        <button type="button" class="icono" id="b-plegar" aria-controls="tablas"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6"/></svg></button>
+      </div>
+      <div class="hoja" id="t-buses" role="tabpanel" aria-labelledby="p-t-buses"><table id="tabla-buses" aria-label="Buses">
+        <thead><tr><th scope="col">Bus</th><th scope="col">Tipo</th><th scope="col" class="num">V <span>p.u.</span></th><th scope="col" class="num">Ángulo <span>°</span></th><th scope="col" class="num">Pg <span>MW</span></th><th scope="col" class="num">Qg <span>MVAr</span></th><th scope="col" class="num">Pd <span>MW</span></th><th scope="col" class="num">Qd <span>MVAr</span></th><th scope="col" class="num">P neta <span>MW</span></th><th scope="col" class="num">Q neta <span>MVAr</span></th><th scope="col">Estado</th></tr></thead><tbody></tbody></table></div>
+      <div class="hoja" id="t-lineas" role="tabpanel" aria-labelledby="p-t-lineas"><table id="tabla-lineas" aria-label="Líneas">
+        <thead><tr><th scope="col">Línea</th><th scope="col" class="num">P desde <span>MW</span></th><th scope="col" class="num">Q desde <span>MVAr</span></th><th scope="col" class="num">P hasta <span>MW</span></th><th scope="col" class="num">Q hasta <span>MVAr</span></th><th scope="col" class="num">Pérdidas <span>MW</span></th><th scope="col" class="num">Límite <span>MVA</span></th><th scope="col" class="num">Carga <span>%</span></th><th scope="col">Estado</th></tr></thead><tbody></tbody></table></div>
+      <div class="hoja" id="t-hvdc" role="tabpanel" aria-labelledby="p-t-hvdc"><table id="tabla-hvdc" aria-label="HVDC">
+        <thead><tr><th scope="col">Tramo</th><th scope="col" class="num">P entrante <span>MW</span></th><th scope="col" class="num">Q inyectada <span>MVAr</span></th><th scope="col" class="num">Pérdidas <span>MW</span></th><th scope="col" class="num">Carga <span>%</span></th><th scope="col">Estado</th></tr></thead><tbody></tbody></table></div>
+      <div class="hoja convergencia" id="t-convergencia" role="tabpanel" aria-labelledby="p-t-convergencia">
+        <div id="curva"></div>
+        <div class="iteraciones" tabindex="0" role="group" aria-label="Iteraciones"><table id="tabla-iteraciones" aria-label="Iteraciones">
+          <thead><tr><th scope="col" class="num">Iteración</th><th scope="col" class="num">Desajuste <span>p.u.</span></th><th scope="col" class="num">Bus</th></tr></thead><tbody></tbody></table></div>
+      </div>
+    </div>
+    <aside class="inspector" aria-label="Inspector">
+      <form id="inspector" novalidate>
+        <div class="inspector-cuerpo" id="inspector-cuerpo"></div>
+        <div class="inspector-pie">
+          <button type="submit" class="boton primario" id="b-calcular" title="F5">Calcular</button>
+          <button type="button" class="boton contorno" id="b-descartar" title="Descartar los cambios sin calcular">Descartar</button>
+        </div>
+      </form>
+    </aside>
+  </section>
+
+  <section class="vista paquetes" id="v-paquetes" role="tabpanel" aria-labelledby="p-paquetes" hidden>
+    <form class="herramientas" id="form-filtro">
+      <div class="filtro">
+        <input type="search" id="filtro" class="mono" autocomplete="off" spellcheck="false" placeholder="Filtro" aria-label="Filtro" aria-describedby="filtro-error" title="Sintaxis de Wireshark (Ctrl+F)">
+        <p class="fallo" id="filtro-error" role="alert"></p>
+      </div>
+      <span class="cuenta" id="cuenta"></span>
+      <button type="button" class="boton suave" id="b-pausar" aria-pressed="false">Pausar</button>
+      <button type="button" class="boton suave" id="b-seguir" aria-pressed="true" title="Seguir el último paquete">Seguir</button>
+      <button type="button" class="boton contorno" id="b-wireshark">Abrir en Wireshark</button>
+    </form>
+    <div class="lista" id="lista" role="grid" tabindex="0" aria-label="Paquetes" aria-colcount="7">
+      <div class="fila cabeza" role="row" aria-rowindex="1"><span role="columnheader" class="num">N.º</span><span role="columnheader">Hora</span><span role="columnheader">Origen</span><span role="columnheader">Destino</span><span role="columnheader">Canal</span><span role="columnheader" class="num">Bytes</span><span role="columnheader">Info</span></div>
+      <div class="lista-cuerpo" id="lista-cuerpo" role="rowgroup"></div>
+      <p class="vacio" id="lista-vacia">Sin paquetes</p>
+    </div>
+    <div class="divisor" id="div-detalle" role="separator" tabindex="0" aria-orientation="horizontal" aria-label="Alto del detalle"></div>
+    <div class="detalle">
+      <div class="arbol" id="arbol" role="tree" aria-label="Campos"></div>
+      <div class="hex mono" id="hex" role="group" tabindex="0" aria-label="Bytes"></div>
+    </div>
+  </section>
+
+  <section class="vista verificacion" id="v-verificacion" role="tabpanel" aria-labelledby="p-verificacion" hidden>
+    <div class="herramientas">
+      <button type="button" class="boton primario" id="b-verificar">Verificar</button>
+      <span class="dictamen" id="dictamen" role="status"></span>
+    </div>
+    <div class="ver-cuerpo">
+      <ul class="pruebas" id="pruebas" aria-label="Pruebas"></ul>
+      <div class="valores" tabindex="0" role="group" aria-label="Valores"><table id="tabla-valores" aria-label="Valores">
+        <thead><tr><th scope="col">Señal</th><th scope="col">Unidad</th><th scope="col" class="num">Calculado</th><th scope="col" class="num">GOOSE</th><th scope="col" class="num">NGVL</th><th scope="col">Estado</th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="vista ajustes" id="v-ajustes" role="tabpanel" aria-labelledby="p-ajustes" hidden>
+    <form id="form-ajustes" novalidate>
+      <div class="herramientas">
+        <button type="submit" class="boton primario" id="b-aplicar">Aplicar</button>
+        <button type="button" class="boton contorno" id="b-descartar-ajustes">Descartar</button>
+        <button type="button" class="version" id="b-licencia" title="Licencia de IBM Plex">Flujo 6 · 1.0.0</button>
+      </div>
+      <fieldset class="ajustes-cuerpo" id="ajustes-cuerpo" aria-label="Ajustes"></fieldset>
+    </form>
+  </section>
+</main>
+
+<dialog id="confirmar" aria-labelledby="confirmar-texto">
+  <form method="dialog">
+    <h2 id="confirmar-texto"></h2>
+    <div class="dialogo-pie">
+      <button class="boton primario" value="guardar">Guardar</button>
+      <button class="boton contorno" value="seguir">No guardar</button>
+      <button class="boton suave" value="">Cancelar</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="licencia" aria-label="Licencia de IBM Plex">
+  <form method="dialog">
+    <pre id="licencia-texto" tabindex="0"></pre>
+    <div class="dialogo-pie"><button class="boton contorno">Cerrar</button></div>
+  </form>
+</dialog>
+</body>
+</html>
